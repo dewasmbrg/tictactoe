@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+  </head>
+  <body>
+    <h1>Tic Tac Toe</h1>
+
+    <form action="/game/start" method="get">
+      <label for="size">Game Settings:</label>
+      <input
+        type="number"
+        id="boardSize"
+        name="boardSize"
+        placeholder="board size"
+        min="3"
+        required
+      />
+      <input
+        type="number"
+        id="winningSize"
+        name="winningSize"
+        placeholder="winning size"
+        min="2"
+        required
+      />
+
+      <button type="submit">Start Game</button>
+    </form>
+  </body>
+</html>

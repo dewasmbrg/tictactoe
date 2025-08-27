@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+  </head>
+  <body>
+    <h1>Tic Tac Toe</h1>
+
+    <div>
+      <p th:if="${board.gameOver}">
+        <span
+          th:if="${board.winner != null}"
+          th:text="'Winner: ' + ${board.winner}"
+        ></span>
+        <span th:if="${board.winner == null}">Draw!</span>
+      </p>
+      <p
+        th:if="${!board.gameOver}"
+        th:text="'Current Player: ' + ${board.currentPlayer}"
+      ></p>
+    </div>
+
+    <form action="/game/start" method="get">
+      <input type="hidden" name="boardSize" th:value="${board.boardSize}" />
+      <input type="hidden" name="winningSize" th:value="${board.winningSize}" />
+      <button type="submit">Restart Game</button>
+    </form>
+
+    <table>
+      <tbody>
+        <tr th:each="row : ${#numbers.sequence(0, board.boardSize-1)}">
+          <td th:each="col : ${#numbers.sequence(0, board.boardSize-1)}">
+            <form
+              th:if="${!board.gameOver and board.grid[row][col] == ' '.charAt(0)}"
+              action="/game/move"
+              method="post"
+            >
+              <input type="hidden" name="row" th:value="${row}" />
+              <input type="hidden" name="col" th:value="${col}" />
+              <button type="submit" class="cell-button"></button>
+            </form>
+
+            <span
+              th:if="${board.grid[row][col] != 32}"
+              th:text="${board.grid[row][col]}"
+            ></span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br />
+    <a href="/">Back to Home</a>
+  </body>
+</html>
